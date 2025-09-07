@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Game Store Murah</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00d4ff, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #00d4ff;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, #00d4ff, #ff6b6b);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(45deg, #25d366, #128c7e);
+            color: white !important;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 40px auto;
+            position: relative;
+        }
+
+        .search-box {
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus-within {
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 18px 60px 18px 25px;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.2rem;
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 55px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 107, 107, 0.3);
+            border: none;
+            color: #ff6b6b;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .clear-search:hover {
+            background: rgba(255, 107, 107, 0.5);
+        }
+
+        .search-results-info {
+            text-align: center;
+            margin: 20px 0;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .no-results h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #ff6b6b;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #00d4ff, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(0, 212, 255, 0.5); }
+            to { text-shadow: 0 0 30px rgba(255, 107, 107, 0.5); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        /* Games Section */
+        .games-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #00d4ff, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .game-card.hidden {
+            display: none;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .game-card:hover::before {
+            opacity: 1;
+        }
+
+        .game-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .game-card:hover .game-image {
+            transform: scale(1.1);
+        }
+
+        .game-content {
+            padding: 25px;
+            position: relative;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .game-genre {
+            color: #00d4ff;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .game-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .game-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .price-original {
+            text-decoration: line-through;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1rem;
+        }
+
+        .price-current {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4ecdc4;
+        }
+
+        .discount {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #25d366, #128c7e);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .buy-btn:hover {
+            background: linear-gradient(45deg, #128c7e, #25d366);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #00d4ff;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: rgba(0, 212, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .search-container {
+                margin: 30px auto;
+            }
+
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-content {
+                padding: 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .search-input {
+                padding: 15px 50px 15px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(0, 212, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid #00d4ff;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">🎮 Steam Games Rap</div>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#games">Games</a>
+                    <a href="#contact">Contact</a>
+                    <a href="https://wa.me/6281285310410?text=Halo,%20saya%20tertarik%20dengan%20game%20Steam%20Anda" target="_blank" class="whatsapp-btn">💬 WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Game Steam Original & Terpercaya</h1>
+                <p>Dapatkan game Steam favorit Anda dengan harga terbaik! Kami menjual game original dengan garansi 100% </p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Game Tersedia</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="games-section" id="games">
+            <div class="container">
+                <h2 class="section-title">Game Populer</h2>
+                <p class="section-subtitle">Koleksi game Steam terlengkap dengan harga terjangkau dan kualitas terjamin</p>
+                
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Cari game yang Anda inginkan...">
+                        <button class="clear-search" id="clearSearch">✕</button>
+                        <span class="search-icon">🔍</span>
+                    </div>
+                </div>
+
+                <div class="search-results-info" id="searchResults" style="display: none;"></div>
+                
+                <div class="games-grid" id="gamesGrid">
+                    <div class="game-card" data-game="Grand Theft Auto V" data-genre="Action Adventure Open World" onclick="buyGame('Grand Theft Auto V', 'Rp 20.000')">
+                        <img src="https://i.ytimg.com/vi/hvoD7ehZPcM/maxresdefault.jpg" alt="GTA V" class="game-image">
+                        <div class="game-content">
+                            <h3 class="game-title">Grand Theft Auto V</h3>
+                            <p class="game-genre">Action, Adventure, Open World</p>
+                            <p class="game-description">Rasakan pengalaman kriminal terbesar dalam sejarah gaming dengan GTA V. Eksplorasi Los Santos yang luas dan nikmati cerita yang mendebarkan.</p>
+                            <div class="game-price">
+                                <div>
+                                    <span class="price-original">Rp 459.000</span>
+                                    <span class="price-current">Rp 20.000</span>
+                                </div>
+                            </div>
+                            <button class="buy-btn">💬 Beli Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="game-card" data-game="Red Dead Redemption 2" data-genre="Action Adventure Western" onclick="buyGame('Red Dead Redemption 2', 'Rp 20.000')">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.GGW04DDfCWGqWFesnzol4QHaEK?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="RDR2" class="game-image">
+                        <div class="game-content">
+                            <h3 class="game-title">Red Dead Redemption 2</h3>
+                            <p class="game-genre">Action, Adventure, Western</p>
+                            <p class="game-description">Petualangan epik di era Wild West dengan grafik memukau dan cerita yang mendalam. Rasakan kehidupan sebagai outlaw di Amerika tahun 1899.</p>
+                            <div class="game-price">
+                                <div>
+                                    <span class="price-original">Rp 599.000</span>
+                                    <span class="price-current">Rp 20.000</span>
+                                </div>
+                            </div>
+                            <button class="buy-btn">💬 Beli Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="game-card" data-game="Pacify" data-genre="Horror Multiplayer Survival" onclick="buyGame('Pacify', 'Rp 10.000')">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.XTq8s5PBB10NLYlZiHN-gwHaEK?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Pacify" class="game-image">
+                        <div class="game-content">
+                            <h3 class="game-title">Pacify</h3>
+                            <p class="game-genre">Horror, Multiplayer, Survival</p>
+                            <p class="game-description">Game horor multiplayer yang mendebarkan! Bermain bersama teman dan selamatkan diri dari hantu yang menakutkan dalam rumah berhantu.</p>
+                            <div class="game-price">
+                                <div>
+                                    <span class="price-original">Rp 65.000</span>
+                                    <span class="price-current">Rp 10.000</span>
+                                </div>
+                            </div>
+                            <button class="buy-btn">💬 Beli Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="game-card" data-game="Cyberpunk 2077" data-genre="RPG Action Futuristic" onclick="buyGame('Cyberpunk 2077', 'Rp 15.000')">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.BMyZR80V5dwcA7B3wDsmZwHaLH?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Cyberpunk 2077" class="game-image">
+                        <div class="game-content">
+                            <h3 class="game-title">Cyberpunk 2077</h3>
+                            <p class="game-genre">RPG, Action, Futuristic</p>
+                            <p class="game-description">Jelajahi Night City di masa depan yang dystopian. Game RPG futuristik dengan customization karakter dan cerita yang kompleks.</p>
+                            <div class="game-price">
+                                <div>
+                                    <span class="price-original">Rp 399.000</span>
+                                    <span class="price-current">Rp 15.000 </span>
+                                </div>
+                            </div>
+                            <button class="buy-btn">💬 Beli Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="game-card" data-game="Among Us" data-genre="Multiplayer Party Strategy" onclick="buyGame('Among Us', 'Rp 10.000')">
+                        <img src="https://static0.gamerantimages.com/wordpress/wp-content/uploads/2022/09/among-us-poster.jpg" alt="Among Us" class="game-image">
+                        <div class="game-content">
+                            <h3 class="game-title">Among Us</h3>
+                            <p class="game-genre">Multiplayer, Party, Strategy</p>
+                            <p class="game-description">Game multiplayer seru untuk dimainkan bersama teman! Temukan siapa impostor di antara kru pesawat ruang angkasa.</p>
+                            <div class="game-price">
+                                <div>
+                                    <span class="price-original">Rp 55.000</span>
+                                    <span class="price-current">Rp 10.000</span>
+                                </div>
+                            </div>
+                            <button class="buy-btn">💬 Beli Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div class="game-card" data-game="Elden Ring" data-genre="RPG Action Fantasy" onclick="buyGame('Elden Ring', 'Rp 20.000')">
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.Rjn-15ym_UPBBQ787rYgFwHaHa?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Elden Ring" class="game-image">
+                        <div class="game-content">
+                            <h3 class="game-title">Elden Ring</h3>
+                            <p class="game-genre">RPG, Action, Fantasy</p>
+                            <p class="game-description">Game RPG epik dari FromSoftware dengan dunia terbuka yang luas. Petualangan fantasi yang menantang dengan boss battle yang mendebarkan.</p>
+                            <div class="game-price">
+                                <div>
+                                    <span class="price-original">Rp 599.000</span>
+                                    <span class="price-current">Rp 20.000</span>
+                                </div>
+                            </div>
+                            <button class="buy-btn">💬 Beli Sekarang</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- No Results Message -->
+                <div class="no-results" id="noResults" style="display: none;">
+                    <h3>🎮 Game Tidak Ditemukan</h3>
+                    <p>Maaf, game yang Anda cari tidak tersedia saat ini.<br>Silakan hubungi kami melalui WhatsApp untuk request game tertentu!</p>
+                    <br>
+                    <a href="https://wa.me/6281285310410?text=Halo!%20Saya%20ingin%20request%20game%20yang%20tidak%20ada%20di%20katalog%20Anda." target="_blank" class="whatsapp-btn" style="display: inline-block; margin-top: 10px;">💬 Request Game</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tentang Kami</h3>
+                    <p>Kami adalah toko game Steam terpercaya dan aman sejagat raya. Menyediakan game original dengan harga terjangkau dan pelayanan terbaik.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <p>WhatsApp: +62 812-8531-0410</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Pembayaran</h3>
+                    <p>• Dana, GoPay, OVO</p>
+                    <p>• Uang Tunai</p>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" aria-label="WhatsApp">💬</a>
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="Telegram">✈️</a>
+            </div>
+            
+            <p style="margin-top: 30px; opacity: 0.6;">&copy; 2025 Steam Games Store. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="./main.js"></script>
+</body>
+</html>
